@@ -50,7 +50,7 @@ tests/                        Instant native Node test suite (unit and endpoint 
 ## Requirements
 
 - Node.js 24.x (see `.nvmrc`)
-- pnpm: use the version pinned in `package.json` (`pnpm@12.23.0`)
+- pnpm: use the version pinned in `package.json` (`pnpm@12.25.1`)
 
 ## Local Setup
 
@@ -81,7 +81,6 @@ Required for production contact delivery:
 ```env
 RESEND_API_KEY=
 CONTACT_TO=
-CONTACT_TEMPLATE_ID=
 ```
 
 Optional:
@@ -89,6 +88,7 @@ Optional:
 ```env
 CONTACT_FROM=
 CONTACT_REPLY_TO=
+CONTACT_TEMPLATE_ID=
 CONTACT_RATE_WINDOW_MS=600000
 CONTACT_RATE_MAX=5
 ```
@@ -150,6 +150,20 @@ pnpm run preview
 ```
 
 `verify` runs Astro sync, typecheck (including tests), Node unit & endpoint tests, Biome linting, and Astro production compilation in one go.
+
+### End-to-End Tests
+
+Install the Playwright Chromium browser once:
+
+```bash
+pnpm exec playwright install chromium
+```
+
+Then run the browser tests:
+
+```bash
+pnpm run test:e2e
+```
 
 ## Push and CI
 
